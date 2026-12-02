@@ -532,7 +532,7 @@
             if (statVisible)
                 snap[outKey("statut")] = _val(_fieldId("statut")) || v_stat;
             if (respVisible)
-                snap[outKey("responsable")] = (ownerHandle ? ownerHandle.getValue() : _val(_fieldId("responsable"))) || v_resp;
+                snap[outKey("responsable")] = (ownerHandle ? ownerHandle.getRef() : _val(_fieldId("responsable"))) || v_resp;
             if (dueVisible)
                 snap[outKey("echeance")] = _val(_fieldId("echeance")) || v_due;
             if (journalVisible && !opts.journalReadOnly)
@@ -562,7 +562,8 @@
             if (statVisible)
                 data[outKey("statut")] = _val(_fieldId("statut")) || opts.defaultStatus || "";
             if (respVisible) {
-                var val = ownerHandle ? ownerHandle.getValue() : _val(_fieldId("responsable"));
+                // The reference in refs mode (pp:/fn:), never the name shown.
+                var val = ownerHandle ? ownerHandle.getRef() : _val(_fieldId("responsable"));
                 data[outKey("responsable")] = (val || "").trim();
             }
             if (dueVisible)
@@ -643,6 +644,8 @@
                         placeholder: _t("ct.userpicker.search_placeholder", "Search..."),
                         directoryUrl: directoryUrl,
                         sourceUrl: sourceUrl,
+                        refs: !!pickerOpts.refs,
+                        functionsUrl: pickerOpts.functionsUrl,
                         onCreate: function (query) {
                             // Deferred reopen: promptCreateUser opens a
                             // sub-modal that WILL tear down this one.
@@ -652,7 +655,8 @@
                                 query: query, apiUrl: directoryUrl
                             }).then(function (created) {
                                 if (created)
-                                    snap[outKey("responsable")] = window.ct_userpicker._label(created);
+                                    snap[outKey("responsable")] = pickerOpts.refs && created.id
+                                        ? "pp:" + created.id : window.ct_userpicker._label(created);
                                 _openInner(measure, Object.assign({}, opts, { _prefill: snap }), ctx);
                                 return created;
                             });

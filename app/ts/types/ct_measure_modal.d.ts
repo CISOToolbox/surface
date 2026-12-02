@@ -93,6 +93,10 @@ interface CtMeasureOwnerPickerOpts {
     directoryUrl?: string;
     sourceUrl?: string | null;
     pickerId?: string;
+    /** Store a reference (`pp:<id>` / `fn:<id>`) and offer the functions of
+     *  the organisation (see ct_userpicker). */
+    refs?: boolean;
+    functionsUrl?: string;
 }
 interface CtMeasureModalOpts {
     title?: string;
