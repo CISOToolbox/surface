@@ -3,6 +3,85 @@
 Every release has its section here, written at release time from the
 changes since the previous one and published as the GitHub release notes.
 
+## 1.9.0 — 2026-12-02
+
+### Added
+
+- The shared directory serves the organisation's functions and, on request, the people who left; the pickers no longer offer people who left (shared)
+- Page the findings table on the server, sort it, and select every finding of the filter
+- A bulk selection can stand for more items than its keys, with a change callback (shared)
+- Filter, sort, search and page the findings list on the server, bulk actions on a whole filter
+- Include and exclude findings filters on status, severity and scanner pills (surface,appsec)
+- Page a host's findings on the server
+- Draw the host cards, a host's page and the dashboard from every finding
+- Match findings to the monitored assets on the server
+- Label the finding of web scans not run
+- Web scanners run only on an open TCP port where a web server answers
+- Flag inactive hosts in the Hosts view
+- Record whether a scanned host still answers
+- The target of a finding opens the page of its host
+- Finding view target can link to a page (shared)
+- Typed date field and calendar for every date input (frontend)
+
+### Fixed
+
+- A modal window takes the size it asks for (shared)
+- A webapp mends only revocations that have no date, not one made with no evaluator named
+- An automatic revocation is journaled, and a webapp's older revocations get their who and when at load
+- A derogation's revocation has its own who and when, the approval stays
+- A language is read with its surrounding spaces removed (ai)
+- The remaining texts held in one language are English
+- The last shared texts come from the dictionaries (front)
+- Texts held in one language are English
+- The shared widgets take their texts from the dictionaries (front)
+- Prompts are written in English and name the language of the answer (ai)
+- A language nobody chose is English (api)
+- Digest e-mails use the words of the interface (api)
+- Digest e-mails, sync errors and the default project name are written in English (api)
+- A duplicated audit, an incomplete import and a connector test read in English (api)
+- The scan timeout message is written in English (api)
+- Generated texts use the words of the interface (api)
+- Texts built in pieces or stored as notes are written in English (api)
+- Generated measures, findings and register checks are written in English (api)
+- Module texts follow the interface language (dashboard)
+- The error messages of every module are written in English (api)
+- API error messages and connector labels are written in English
+- Filter pills are 36 px high under 768 px (frontend)
+- Findings table recovers from a changed filter and a failed page
+- A bulk filter refuses unknown keys and is recorded in the audit log
+- Keep a host page's findings page in range when its list shrinks
+- Rank a blank finding type or scanner with its default
+- Count closed upstream and derogated findings apart on host cards
+- A load in flight does not hide data marked stale
+- Reload after a connector run, a finished job or a failed load
+- Draw the first 500 findings rows, all on demand
+- Draw panels from the loaded data and speed up their rendering
+- Keep a 403 on forwarded HTTP as the target's answer
+- Report proxy refusals when the probe finds no web endpoint
+- Keep web scans under an outbound proxy and say when a failed port scan skips them
+- Forget a host's liveness when a connector re-enables it
+- Record an answer seen by a scanner whose silence does not count
+- Forget a host's liveness when it is re-enabled or no longer probed
+- Do not count a silence the scanning side caused
+- Back to the finding keeps its screenshot
+- Host page reached from a finding keeps the right finding
+- Finding view target styled by shared classes (shared)
+- Scope the date guard to its modal or form (frontend)
+- Show a visible message under an invalid date entry (frontend)
+- Keep the calendar open while it re-renders (frontend)
+
+### Documentation
+
+- Say why nuclei keeps the bare host on default ports
+
+### Tests
+
+- Each route hands the language of its request to the prompt (ai)
+- The prompt is read for every spelling of the language (ai)
+- The refused bulk body leaves every status as it was
+- A blank finding type or scanner ranks once with its default
+- Closed upstream and derogated findings are not to triage on host cards
+
 ## 1.8.0 — 2026-11-07
 
 ### Added
